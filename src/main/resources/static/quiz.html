@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz | Online Question Bank System</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="quiz">
+  <div class="content-layout">
+    <div class="page-shell">
+      <header class="topbar">
+        <a href="/home.html" class="brand">
+          <img class="brand-mark" src="/images/quiz-logo.jpg" alt="Quiz logo">
+          <span class="brand-text"><span>Online Question Bank</span><small>Return home</small></span>
+        </a>
+        <nav class="nav-actions">
+          <a class="btn btn-secondary" href="/dashboard.html">Dashboard</a>
+          <a class="btn btn-secondary" href="/history.html">History</a>
+          <a class="btn btn-secondary" href="/leaderboard.html">Leaderboard</a>
+          <button class="btn btn-danger" type="button" data-action="logout">Logout</button>
+        </nav>
+      </header>
+
+      <!-- SETUP SCREEN -->
+      <main id="setupScreen" class="card quiz-card">
+        <span class="eyebrow">Configure your quiz</span>
+        <h1 class="page-title">Start a Quiz</h1>
+        <p class="page-subtitle">Choose your difficulty, number of questions, and mode before you begin.</p>
+
+        <div class="setup-grid">
+          <div class="setup-group">
+            <label class="setup-label">Difficulty</label>
+            <div class="toggle-group" id="difficultyGroup">
+              <button class="toggle-btn active" data-value="EASY">Easy</button>
+              <button class="toggle-btn" data-value="MEDIUM">Medium</button>
+              <button class="toggle-btn" data-value="HARD">Hard</button>
+              <button class="toggle-btn" data-value="MIXED">Mixed</button>
+            </div>
+          </div>
+
+          <div class="setup-group">
+            <label class="setup-label">Number of Questions</label>
+            <div class="toggle-group" id="countGroup">
+              <button class="toggle-btn active" data-value="10">10</button>
+              <button class="toggle-btn" data-value="20">20</button>
+              <button class="toggle-btn" data-value="30">30</button>
+              <button class="toggle-btn" data-value="40">40</button>
+              <button class="toggle-btn" data-value="50">50</button>
+            </div>
+          </div>
+
+          <div class="setup-group">
+            <label class="setup-label">Mode</label>
+            <div class="mode-grid">
+              <button class="mode-card active" data-value="EXAM">
+                <strong>Exam</strong>
+                <span>Timed. Final score only. No review.</span>
+              </button>
+              <button class="mode-card" data-value="PRACTICE">
+                <strong>Practice</strong>
+                <span>Timed. Full review with answers after.</span>
+              </button>
+              <button class="mode-card" data-value="STUDY">
+                <strong>Study</strong>
+                <span>No timer. Instant feedback per question.</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="setup-info" id="timerInfo">
+            <span class="eyebrow">Time allowed: <span id="timerDisplay">10 min</span></span>
+          </div>
+        </div>
+
+        <div class="inline-actions" style="margin-top:24px">
+          <button id="startQuizBtn" class="btn btn-primary">Start Quiz</button>
+          <a class="btn btn-outline" href="/dashboard.html">Cancel</a>
+        </div>
+      </main>
+
+      <!-- QUIZ SCREEN (slide format) -->
+      <main id="quizScreen" class="card quiz-card" style="display:none">
+        <div class="header-row">
+          <div>
+            <span class="eyebrow" id="quizModeLabel">Exam Mode</span>
+            <h1 class="page-title" style="margin:4px 0">Take Quiz</h1>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="status-chip success" id="questionCount">0 questions</div>
+            <div class="status-chip" id="timerChip" style="display:none">--:--</div>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <p id="progressLabel" style="font-size:0.85rem;color:var(--muted);margin:6px 0 16px">Question 1 of 10</p>
+
+        <!-- Single question slide -->
+        <div id="slideContainer"></div>
+
+        <div class="form-message" id="quizMessage" aria-live="polite" style="margin-top:12px"></div>
+
+        <!-- Navigation -->
+        <div class="slide-nav">
+          <button id="prevBtn" class="btn btn-outline" type="button" disabled>← Previous</button>
+          <button id="nextBtn" class="btn btn-secondary" type="button">Next →</button>
+          <button id="submitQuizButton" class="btn btn-primary" type="button" style="display:none">Submit Answers</button>
+          <button id="endTestBtn" class="btn btn-danger" type="button">End Test</button>
+        </div>
+      </main>
+
+      <!-- REVIEW SCREEN -->
+      <main id="reviewScreen" class="card quiz-card" style="display:none">
+        <span class="eyebrow">Review</span>
+        <h1 class="page-title">Quiz Review</h1>
+        <div id="reviewContainer" class="question-list"></div>
+        <div class="inline-actions" style="margin-top:24px">
+          <a class="btn btn-primary" href="/dashboard.html">Back to Dashboard</a>
+          <a class="btn btn-outline" href="/quiz.html">Try Again</a>
+        </div>
+      </main>
+
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
